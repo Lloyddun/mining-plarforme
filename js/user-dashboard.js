@@ -10,6 +10,16 @@ class UserDashboard {
     updateDashboardStats() {
         if (!this.currentUser) return;
 
+        const today = new Date().toDateString();
+        const alreadyRelanced = this.currentUser.lastRelance === today;
+
+        if (!alreadyRelanced) {
+            const earnings = this.machineSystem.getDailyEarnings();
+            this.currentUser.balance += earnings;
+            this.currentUser.lastRelance = new Date().toISOString();
+            localStorage.setItem('current_user', JSON.stringify(this.currentUser));
+        }
+
         const dailyEarnings = this.machineSystem.getDailyEarnings();
         const activeMachines = this.machineSystem.getActiveMachinesCount();
         const referralStats = this.referralSystem.getReferralStats();
@@ -30,39 +40,6 @@ class UserDashboard {
         if (machinesElement) {
             machinesElement.textContent = activeMachines;
         }
-
-        // Mettre à jour le bouton de relance
-        this.updateRelanceButton();
-    }
-
-    // Mettre à jour l'état du bouton de relance
-    updateRelanceButton() {
-        const relanceBtn = document.getElementById('relanceBtn');
-        const messageDiv = document.getElementById('relanceMessage');
-        
-        if (!relanceBtn) return;
-
-        const today = new Date().toDateString();
-        const alreadyRelanced = this.currentUser.lastRelance === today;
-
-        if (alreadyRelanced) {
-            relanceBtn.disabled = true;
-            relanceBtn.innerHTML = '✅ Déjà Relancé Aujourd\'hui';
-            relanceBtn.className = 'btn btn-success';
-            
-            if (messageDiv) {
-                const relanceTime = new Date(this.currentUser.lastRelance).toLocaleTimeString();
-                messageDiv.innerHTML = `<div class="alert alert-success">Dernière relance: ${relanceTime}</div>`;
-            }
-        } else {
-            relanceBtn.disabled = false;
-            relanceBtn.innerHTML = '🔄 Relancer Toutes Mes Machines';
-            relanceBtn.className = 'btn btn-primary';
-            
-            if (messageDiv) {
-                messageDiv.innerHTML = '<div class="alert alert-warning">🔄 Relancez vos machines pour recevoir vos gains aujourd\'hui</div>';
-            }
-        }
     }
 
     // Charger les machines de l'utilisateur
@@ -77,7 +54,7 @@ class UserDashboard {
         } else {
             // Grouper les machines par type
             const machinesByType = {};
-            
+
             machines.forEach(machine => {
                 if (!machinesByType[machine.type]) {
                     machinesByType[machine.type] = [];
@@ -87,11 +64,11 @@ class UserDashboard {
 
             // Générer l'HTML pour chaque groupe
             for (const [type, machineList] of Object.entries(machinesByType)) {
-                const machineConfig = CONFIG.MACHINES.find(m => m.id === type) || 
+                const machineConfig = CONFIG.MACHINES.find(m => m.id === type) ||
                                     { name: 'Machine Bonus', dailyGain: 50 };
-                
+
                 const totalGains = machineList.reduce((sum, machine) => sum + machine.dailyGain, 0);
-                const activeCount = machineList.filter(machine => 
+                const activeCount = machineList.filter(machine =>
                     this.machineSystem.isMachineActive(machine)
                 ).length;
 
@@ -104,7 +81,7 @@ class UserDashboard {
                             </span>
                         </div>
                         <p><strong>Gains totaux:</strong> ${totalGains.toLocaleString()} FCFA/jour</p>
-                        
+
                         <div class="machine-instances" style="margin-top: 1rem;">
                             ${machineList.map((machine, index) => this.renderMachineInstance(machine, index + 1)).join('')}
                         </div>
@@ -148,7 +125,7 @@ class UserDashboard {
                     </div>
                 </div>
                 <div style="font-size: 0.9rem; color: #666; margin-top: 0.5rem;">
-                    Achetée le: ${new Date(machine.purchaseDate).toLocaleDateString()} | 
+                    Achetée le: ${new Date(machine.purchaseDate).toLocaleDateString()} |
                     Expire le: ${new Date(machine.expirationDate).toLocaleDateString()}
                 </div>
             </div>
@@ -186,11 +163,11 @@ class UserDashboard {
                 <div class="referral-section" style="background: white; padding: 1.5rem; border-radius: 10px; margin: 2rem 0;">
                     <h3>💎 Système de Parrainage</h3>
                     <p>Gagnez <strong>15 FCFA/jour</strong> pour chaque filleul qui achète une machine</p>
-                    
+
                     <div class="referral-link" style="margin: 1rem 0;">
                         <label>Votre lien de parrainage:</label>
                         <div style="display: flex; gap: 0.5rem; margin-top: 0.5rem;">
-                            <input type="text" value="${referralLink}" readonly 
+                            <input type="text" value="${referralLink}" readonly
                                    style="flex: 1; padding: 0.5rem; border: 1px solid #ddd; border-radius: 5px;">
                             <button class="btn btn-primary" id="copyReferralLink">
                                 Copier
