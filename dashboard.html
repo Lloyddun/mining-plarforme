@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tableau de Bord - MINING</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header id="mainHeader">
+        <div class="navbar">
+            <div class="logo">MINING</div>
+            <ul class="nav-links">
+                <li><a href="dashboard.html" class="active">Dashboard</a></li>
+                <li><a href="machines.html">Machines</a></li>
+                <li><a href="mes-machines.html">Mes Machines</a></li>
+                <li><a href="mon-compte.html">Mon Compte</a></li>
+                <li><a href="#" id="logoutBtn">Déconnexion</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="page-header">
+            <h1>Tableau de Bord</h1>
+            <p>Bienvenue sur votre espace MINING</p>
+        </div>
+
+        <!-- Messages importants -->
+        <div class="alert alert-info">
+            💡 <strong>Rappel important :</strong> Relancez vos machines quotidiennement pour recevoir vos gains
+        </div><!-- Ajouter dans la section messages -->
+<div class="alert alert-info">
+    💡 <strong>Support :</strong> 
+    <a href="https://t.me/+A9ZIQNBWCZM4NzRk" target="_blank" style="color: inherit; text-decoration: underline;">
+        Rejoignez notre Telegram pour toute question
+    </a>
+</div>
+
+        <!-- Statistiques -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon">💰</div>
+                <h3>Solde Actuel</h3>
+                <div class="stat-value" id="currentBalance">0 FCFA</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">📈</div>
+                <h3>Gains Aujourd'hui</h3>
+                <div class="stat-value" id="todayEarnings">0 FCFA</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">⚙️</div>
+                <h3>Machines Actives</h3>
+                <div class="stat-value" id="activeMachines">0</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">👥</div>
+                <h3>Filleuls Actifs</h3>
+                <div class="stat-value" id="activeReferrals">0</div>
+            </div>
+        </div>
+
+        <!-- Bouton de relance -->
+        <div class="relance-section">
+            <div class="relance-card">
+                <h3>🔄 Relance Quotidienne</h3>
+                <p>Cliquez sur le bouton ci-dessous pour relancer toutes vos machines et recevoir vos gains du jour</p>
+                
+                <button class="btn btn-primary btn-large" id="relanceBtn">
+                    🔄 Relancer Toutes Mes Machines
+                </button>
+                
+                <div id="relanceMessage" class="relance-message"></div>
+                
+                <div class="relance-info">
+                    <p>⚠️ <strong>Important :</strong> Si vous oubliez un jour, vous perdez les gains de ce jour</p>
+                    <p>💡 <strong>Conseil :</strong> Pensez à vous connecter et relancer chaque jour</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Machines récentes -->
+        <div class="section">
+            <h2>Vos Machines Actives</h2>
+            <div id="recentMachines" class="machines-preview">
+                <!-- Les machines seront chargées ici par JavaScript -->
+            </div>
+            <div class="text-center">
+                <a href="mes-machines.html" class="btn btn-secondary">Voir toutes mes machines</a>
+            </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="quick-actions">
+            <h2>Actions Rapides</h2>
+            <div class="actions-grid">
+                <a href="machines.html" class="action-card">
+                    <div class="action-icon">🛒</div>
+                    <h4>Acheter des Machines</h4>
+                    <p>Ajouter de nouvelles machines à votre parc</p>
+                </a>
+                <a href="mon-compte.html" class="action-card">
+                    <div class="action-icon">💳</div>
+                    <h4>Déposer des Fonds</h4>
+                    <p>Recharger votre portefeuille</p>
+                </a>
+                <a href="mon-compte.html#parrainage" class="action-card">
+                    <div class="action-icon">👥</div>
+                    <h4>Parrainage</h4>
+                    <p>Invitez des amis et gagnez plus</p>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/auth.js"></script>
+    <script src="js/machines.js"></script>
+    <script src="js/referral.js"></script>
+    <script src="js/user-dashboard.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

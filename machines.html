@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Boutique Machines - MINING</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header id="mainHeader">
+        <div class="navbar">
+            <div class="logo">MINING</div>
+            <ul class="nav-links">
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li><a href="machines.html" class="active">Machines</a></li>
+                <li><a href="mes-machines.html">Mes Machines</a></li>
+                <li><a href="mon-compte.html">Mon Compte</a></li>
+                <li><a href="#" id="logoutBtn">Déconnexion</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="page-header">
+            <h1>Boutique des Machines</h1>
+            <p>Choisissez les machines qui correspondent à votre stratégie d'investissement</p>
+        </div>
+
+        <!-- Solde utilisateur -->
+        <div class="balance-card">
+            <div class="balance-info">
+                <h3>Votre Solde</h3>
+                <div class="balance-amount" id="userBalance">0 FCFA</div>
+            </div>
+            <a href="mon-compte.html" class="btn btn-primary">Déposer des fonds</a>
+        </div>
+
+        <!-- Catalogue des machines -->
+        <div class="machines-catalog">
+            <div class="catalog-header">
+                <h2>Nos Machines de Minage</h2>
+                <p>Toutes les machines ont une durée de vie de 30 jours</p>
+            </div>
+
+            <div class="machines-grid" id="machinesGrid">
+                <!-- Les machines seront chargées ici par JavaScript -->
+            </div>
+        </div>
+
+        <!-- Informations importantes -->
+        <div class="info-section">
+            <div class="info-card">
+                <h3>💡 Comment ça marche ?</h3>
+                <ul>
+                    <li>💰 <strong>Déposez des fonds</strong> dans votre portefeuille</li>
+                    <li>🛒 <strong>Achetez des machines</strong> avec votre solde</li>
+                    <li>🔁 <strong>Relancez quotidiennement</strong> pour recevoir vos gains</li>
+                    <li>⏰ <strong>Durée limitée</strong> : 30 jours par machine</li>
+                    <li>📈 <strong>Rentabilité</strong> : 70% des revenus pour vous</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/auth.js"></script>
+    <script src="js/machines.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+        // Chargement des machines
+        document.addEventListener('DOMContentLoaded', function() {
+            const user = JSON.parse(localStorage.getItem('current_user'));
+            if (user) {
+                document.getElementById('userBalance').textContent = user.balance.toLocaleString() + ' FCFA';
+            }
+
+            const machinesGrid = document.getElementById('machinesGrid');
+            let machinesHTML = '';
+
+            CONFIG.MACHINES.forEach(machine => {
+                const canBuy = user && user.balance >= machine.price;
+                
+                machinesHTML += `
+                    <div class="machine-card ${canBuy ? '' : 'disabled'}">
+                        <div class="machine-header">
+                            <h3 class="machine-name">${machine.name}</h3>
+                            <div class="machine-badge">${machine.hashrate}</div>
+                        </div>
+                        
+                        <div class="machine-price">
+                            ${machine.price.toLocaleString()} FCFA
+                        </div>
+                        
+                        <div class="machine-specs">
+                            <div class="spec">
+                                <span class="spec-label">Gain quotidien</span>
+                                <span class="spec-value">${machine.dailyGain.toLocaleString()} FCFA/jour</span>
+                            </div>
+                            <div class="spec">
+                                <span class="spec-label">Durée</span>
+                                <span class="spec-value">30 jours</span>
+                            </div>
+                            <div class="spec">
+                                <span class="spec-label">Rentabilité</span>
+                                <span class="spec-value">${Math.round((machine.dailyGain * 30 / machine.price) * 100)}%</span>
+                            </div>
+                        </div>
+
+                        <button class="btn ${canBuy ? 'btn-primary' : 'btn-secondary'} buy-machine" 
+                                data-machine="${machine.id}"
+                                ${canBuy ? '' : 'disabled'}>
+                            ${canBuy ? '🛒 Acheter Maintenant' : '❌ Solde Insuffisant'}
+                        </button>
+                        
+                        ${!canBuy ? `
+                            <div class="insufficient-balance">
+                                💡 Déposez ${(machine.price - user.balance).toLocaleString()} FCFA de plus
+                            </div>
+                        ` : ''}
+                    </div>
+                `;
+            });
+
+            machinesGrid.innerHTML = machinesHTML;
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mon Compte - MINING</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header id="mainHeader">
+        <div class="navbar">
+            <div class="logo">MINING</div>
+            <ul class="nav-links">
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li><a href="machines.html">Machines</a></li>
+                <li><a href="mes-machines.html">Mes Machines</a></li>
+                <li><a href="mon-compte.html" class="active">Mon Compte</a></li>
+                <li><a href="#" id="logoutBtn">Déconnexion</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="page-header">
+            <h1>Mon Compte</h1>
+            <p>Gérez votre portefeuille et vos paramètres</p>
+        </div>
+
+        <!-- Informations du profil -->
+        <div class="profile-section">
+            <div class="profile-card">
+                <h2>👤 Profil Utilisateur</h2>
+                <div class="profile-info">
+                    <div class="info-item">
+                        <label>Nom complet:</label>
+                        <span id="userName">-</span>
+                    </div>
+                    <div class="info-item">
+                        <label>Email:</label>
+                        <span id="userEmail">-</span>
+                    </div>
+                    <div class="info-item">
+                        <label>Date d'inscription:</label>
+                        <span id="userRegistrationDate">-</span>
+                    </div>
+                    <div class="info-item">
+                        <label>Dernière connexion:</label>
+                        <span id="userLastLogin">-</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Portefeuille -->
+        <div class="wallet-section" id="portefeuille">
+            <h2>💰 Portefeuille</h2>
+            
+            <div class="wallet-balance">
+                <div class="balance-card large">
+                    <h3>Solde Actuel</h3>
+                    <div class="balance-amount" id="walletBalance">0 FCFA</div>
+                </div>
+            </div>
+
+            <div class="wallet-actions">
+                <!-- Dépôt -->
+                <div class="action-card">
+                    <h4>💳 Déposer des fonds</h4>
+                    <p>Rechargez votre portefeuille via Mobile Money</p>
+                    <form id="depositForm" class="wallet-form">
+                        <div class="form-group">
+                            <label for="depositAmount">Montant (FCFA)</label>
+                            <input type="number" id="depositAmount" min="1000" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="depositPhone">Numéro de téléphone</label>
+                            <input type="tel" id="depositPhone" placeholder="+225 07 12 34 56 78" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="depositOperator">Opérateur</label>
+                            <select id="depositOperator" required>
+                                <option value="">Choisir un opérateur</option>
+                                <option value="orange">Orange Money</option>
+                                <option value="mtn">MTN Mobile Money</option>
+                                <option value="moov">Moov Money</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Déposer</button>
+                    </form>
+                </div>
+
+                <!-- Retrait -->
+                <div class="action-card">
+                    <h4>🏧 Retirer des fonds</h4>
+                    <p>Retirez votre argent sur votre Mobile Money</p>
+                    <div class="withdrawal-info">
+                        <p>📋 <strong>Conditions de retrait:</strong></p>
+                        <ul>
+                            <li>Minimum: 3.500 FCFA</li>
+                            <li>Maximum: 1.000.000 FCFA</li>
+                            <li>Frais: 12%</li>
+                            <li>Horaires: Lundi-Samedi, 20h-23h</li>
+                        </ul>
+                    </div>
+                    <form id="withdrawalForm" class="wallet-form">
+                        <div class="form-group">
+                            <label for="withdrawalAmount">Montant (FCFA)</label>
+                            <input type="number" id="withdrawalAmount" min="3500" max="1000000" required>
+                            <div class="fee-info" id="feeInfo"></div>
+                        </div>
+                        <div class="form-group">
+                            <label for="withdrawalPhone">Numéro de téléphone</label>
+                            <input type="tel" id="withdrawalPhone" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="withdrawalCountry">Pays</label>
+                            <select id="withdrawalCountry" required>
+                                <option value="ci">Côte d'Ivoire</option>
+                                <option value="sn">Sénégal</option>
+                                <option value="cm">Cameroun</option>
+                                <option value="ml">Mali</option>
+                                <option value="bf">Burkina Faso</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn btn-primary" id="withdrawalBtn">Demander un retrait</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Parrainage -->
+        <div class="referral-section" id="parrainage">
+            <h2>👥 Système de Parrainage</h2>
+            
+            <div class="referral-stats" id="referralStats">
+                <!-- Les stats seront chargées par JavaScript -->
+            </div>
+
+            <div class="referral-card">
+                <h3>💎 Votre Lien de Parrainage</h3>
+                <p>Gagnez <strong>15 FCFA/jour</strong> pour chaque filleul qui achète une machine</p>
+                
+                <div class="referral-link-container">
+                    <input type="text" id="referralLinkInput" readonly>
+                    <button class="btn btn-primary" id="copyReferralLink">
+                        📋 Copier
+                    </button>
+                </div>
+
+                <div class="referral-benefits">
+                    <h4>🎁 Avantages du parrainage:</h4>
+                    <ul>
+                        <li>✅ <strong>15 FCFA/jour</strong> par filleul avec machine</li>
+                        <li>✅ Gains crédités après votre relance quotidienne</li>
+                        <li>✅ Votre filleul reçoit une machine bonus de 50 FCFA/jour pendant 3 jours</li>
+                        <li>✅ Pas de limite de filleuls</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="referrals-list" id="referralsList">
+                <!-- La liste des filleuls sera chargée par JavaScript -->
+            </div>
+        </div>
+
+        <!-- Historique des transactions -->
+        <div class="history-section">
+            <h2>📊 Historique des Transactions</h2>
+            <div class="history-tabs">
+                <button class="tab-btn active" onclick="showTab('deposits')">Dépôts</button>
+                <button class="tab-btn" onclick="showTab('withdrawals')">Retraits</button>
+                <button class="tab-btn" onclick="showTab('earnings')">Gains</button>
+            </div>
+
+            <div id="deposits" class="tab-content active">
+                <div class="history-list" id="depositsList">
+                    <!-- Historique des dépôts -->
+                </div>
+            </div>
+
+            <div id="withdrawals" class="tab-content">
+                <div class="history-list" id="withdrawalsList">
+                    <!-- Historique des retraits -->
+                </div>
+            </div>
+
+            <div id="earnings" class="tab-content">
+                <div class="history-list" id="earningsList">
+                    <!-- Historique des gains -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/auth.js"></script>
+    <script src="js/payment.js"></script>
+    <script src="js/referral.js"></script>
+    <script src="js/user-dashboard.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const user = JSON.parse(localStorage.getItem('current_user'));
+            if (user) {
+                // Mettre à jour les infos du profil
+                document.getElementById('userName').textContent = user.name;
+                document.getElementById('userEmail').textContent = user.email;
+                document.getElementById('userRegistrationDate').textContent = new Date(user.registrationDate).toLocaleDateString();
+                document.getElementById('userLastLogin').textContent = new Date().toLocaleDateString();
+                document.getElementById('walletBalance').textContent = user.balance.toLocaleString() + ' FCFA';
+
+                // Calcul des frais de retrait
+                const withdrawalAmount = document.getElementById('withdrawalAmount');
+                const feeInfo = document.getElementById('feeInfo');
+                
+                withdrawalAmount.addEventListener('input', function() {
+                    const amount = parseInt(this.value) || 0;
+                    const fees = amount * 0.12;
+                    const netAmount = amount - fees;
+                    
+                    if (amount >= 3500) {
+                        feeInfo.innerHTML = `
+                            <small>
+                                Frais (12%): ${fees.toLocaleString()} FCFA<br>
+                                Montant net: ${netAmount.toLocaleString()} FCFA
+                            </small>
+                        `;
+                    } else {
+                        feeInfo.innerHTML = '<small class="text-danger">Minimum: 3.500 FCFA</small>';
+                    }
+                });
+
+                // Vérifier les horaires de retrait
+                const withdrawalBtn = document.getElementById('withdrawalBtn');
+                const now = new Date();
+                const hour = now.getHours();
+                const day = now.getDay();
+                
+                const isWithdrawalTime = (day >= 1 && day <= 6) && (hour >= 20 && hour < 23);
+                
+                if (!isWithdrawalTime) {
+                    withdrawalBtn.disabled = true;
+                    withdrawalBtn.title = "Les retraits sont disponibles du Lundi au Samedi, de 20h à 23h";
+                    withdrawalBtn.textContent = "⏰ Retraits fermés";
+                }
+            }
+        });
+
+        function showTab(tabName) {
+            // Masquer tous les contenus d'onglets
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // Désactiver tous les boutons d'onglets
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            // Activer l'onglet sélectionné
+            document.getElementById(tabName).classList.add('active');
+            event.currentTarget.classList.add('active');
+        }
+    </script>
+</body>
+</html><!-- Modifier la section dépôt -->
+<div class="form-group">
+    <label for="depositOperator">Opérateur</label>
+    <select id="depositOperator" required>
+        <option value="">Choisir un opérateur</option>
+        <option value="orange">Orange Money</option>
+        <option value="mtn">MTN Mobile Money</option>
+        <option value="moov">Moov Money</option>
+        <option value="airtel">Airtel Money</option>
+        <option value="wave">Wave</option>
+    </select>
+</div>
+
+<!-- Modifier la section retrait -->
+<div class="form-group">
+    <label for="withdrawalCountry">Pays</label>
+    <select id="withdrawalCountry" required>
+        <option value="ci">Côte d'Ivoire</option>
+        <option value="sn">Sénégal</option>
+        <option value="cm">Cameroun</option>
+        <option value="ml">Mali</option>
+        <option value="bj">Bénin</option>
+        <option value="ga">Gabon</option>
+        <option value="cg">Congo</option>
+    </select>
+</div>

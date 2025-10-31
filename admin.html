@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - MINING</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header id="mainHeader">
+        <div class="navbar">
+            <div class="logo">MINING Admin</div>
+            <ul class="nav-links">
+                <li><a href="admin.html" class="active">Tableau de Bord</a></li>
+                <li><a href="#utilisateurs">Utilisateurs</a></li>
+                <li><a href="#retraits">Retraits</a></li>
+                <li><a href="#depots">Dépôts</a></li>
+                <li><a href="#" id="logoutBtn">Déconnexion Admin</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="page-header">
+            <h1>👑 Panel d'Administration</h1>
+            <p>Gestion complète de la plateforme MINING</p>
+        </div>
+
+        <!-- Statistiques globales -->
+        <div class="admin-section">
+            <h2>📊 Statistiques Globales</h2>
+            <div id="adminStats" class="admin-stats">
+                <!-- Les stats seront chargées par JavaScript -->
+            </div>
+        </div>
+
+        <!-- Répartition des gains -->
+        <div class="admin-section">
+            <h2>💰 Répartition des Gains</h2>
+            <div id="earningsChart" class="chart-container">
+                <!-- Le graphique sera chargé par JavaScript -->
+            </div>
+        </div>
+
+        <!-- Gestion des utilisateurs -->
+        <div class="admin-section" id="utilisateurs">
+            <h2>👥 Gestion des Utilisateurs</h2>
+            
+            <div class="section-actions">
+                <div class="search-box">
+                    <input type="text" id="userSearch" placeholder="Rechercher un utilisateur...">
+                </div>
+            </div>
+
+            <div class="table-container">
+                <table class="users-table">
+                    <thead>
+                        <tr>
+                            <th>Nom</th>
+                            <th>Email</th>
+                            <th>Solde</th>
+                            <th>Machines</th>
+                            <th>Inscription</th>
+                            <th>Statut</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="usersTable">
+                        <!-- Liste des utilisateurs -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Gestion des retraits -->
+        <div class="admin-section" id="retraits">
+            <h2>🏧 Demandes de Retrait en Attente</h2>
+            
+            <div class="table-container">
+                <table class="users-table">
+                    <thead>
+                        <tr>
+                            <th>Utilisateur</th>
+                            <th>Téléphone</th>
+                            <th>Pays</th>
+                            <th>Montant</th>
+                            <th>Date</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="withdrawalsTable">
+                        <!-- Demandes de retrait -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Historique des dépôts -->
+        <div class="admin-section" id="depots">
+            <h2>💳 Historique des Dépôts</h2>
+            
+            <div class="table-container">
+                <table class="users-table">
+                    <thead>
+                        <tr>
+                            <th>Utilisateur</th>
+                            <th>Montant</th>
+                            <th>Date</th>
+                            <th>Statut</th>
+                        </tr>
+                    </thead>
+                    <tbody id="depositsTable">
+                        <!-- Historique des dépôts -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Actions admin -->
+        <div class="admin-section">
+            <h2>⚙️ Actions Administratives</h2>
+            <div class="admin-actions">
+                <button class="btn btn-warning" onclick="exportData('users')">
+                    📥 Exporter les utilisateurs
+                </button>
+                <button class="btn btn-warning" onclick="exportData('transactions')">
+                    📥 Exporter les transactions
+                </button>
+                <button class="btn btn-danger" onclick="clearAllData()">
+                    🗑️ Réinitialiser les données (TEST)
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/auth.js"></script>
+    <script src="js/admin-panel.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+        // Déconnexion admin
+        document.getElementById('logoutBtn').addEventListener('click', function() {
+            localStorage.removeItem('admin_logged_in');
+            window.location.href = 'admin-login.html';
+        });
+
+        // Recherche d'utilisateurs
+        document.getElementById('userSearch').addEventListener('input', function(e) {
+            const searchTerm = e.target.value.toLowerCase();
+            const rows = document.querySelectorAll('#usersTable tr');
+            
+            rows.forEach(row => {
+                const text = row.textContent.toLowerCase();
+                row.style.display = text.includes(searchTerm) ? '' : 'none';
+            });
+        });
+
+        // Fonctions d'export
+        function exportData(type) {
+            alert(`Export ${type} - Cette fonctionnalité sera implémentée prochainement`);
+        }
+
+        function clearAllData() {
+            if (confirm('⚠️ ATTENTION ! Cette action supprimera toutes les données. Continuer ?')) {
+                localStorage.clear();
+                alert('Données réinitialisées. Redémarrage...');
+                window.location.href = 'admin-login.html';
+            }
+        }
+    </script>
+</body>
+</html>

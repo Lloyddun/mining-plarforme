@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mes Machines - MINING</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header id="mainHeader">
+        <div class="navbar">
+            <div class="logo">MINING</div>
+            <ul class="nav-links">
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li><a href="machines.html">Machines</a></li>
+                <li><a href="mes-machines.html" class="active">Mes Machines</a></li>
+                <li><a href="mon-compte.html">Mon Compte</a></li>
+                <li><a href="#" id="logoutBtn">Déconnexion</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="page-header">
+            <h1>Mes Machines</h1>
+            <p>Gérez votre parc de machines de minage</p>
+        </div>
+
+        <!-- Section relance -->
+        <div class="relance-section">
+            <div class="relance-header">
+                <h2>🔄 Relance Quotidienne</h2>
+                <div class="relance-stats">
+                    <div class="stat">
+                        <span class="stat-label">Gains disponibles</span>
+                        <span class="stat-value" id="availableEarnings">0 FCFA</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-label">Machines actives</span>
+                        <span class="stat-value" id="totalActiveMachines">0</span>
+                    </div>
+                </div>
+            </div>
+            
+            <button class="btn btn-primary btn-large" id="relanceBtn">
+                🔄 Relancer Toutes Mes Machines
+            </button>
+            
+            <div id="relanceMessage" class="relance-message"></div>
+        </div>
+
+        <!-- Machine bonus -->
+        <div id="bonusMachineSection" class="bonus-section" style="display: none;">
+            <div class="bonus-card">
+                <div class="bonus-header">
+                    <h3>🎁 Machine Bonus Disponible !</h3>
+                    <span class="bonus-badge">GRATUIT</span>
+                </div>
+                <p>Gagnez <strong>50 FCFA/jour pendant 3 jours</strong> grâce à votre machine bonus</p>
+                <button class="btn btn-success" id="activateBonusBtn">
+                    ✨ Activer la Machine Bonus
+                </button>
+            </div>
+        </div>
+
+        <!-- Liste des machines -->
+        <div class="machines-list-section">
+            <h2>Votre Parc de Machines</h2>
+            <div id="machinesList" class="machines-list">
+                <!-- Les machines seront chargées ici par JavaScript -->
+            </div>
+            
+            <div id="emptyMachines" class="empty-state" style="display: none;">
+                <div class="empty-icon">⚙️</div>
+                <h3>Aucune machine</h3>
+                <p>Vous n'avez pas encore acheté de machine de minage</p>
+                <a href="machines.html" class="btn btn-primary">Acheter ma première machine</a>
+            </div>
+        </div>
+
+        <!-- Statistiques détaillées -->
+        <div class="stats-detailed">
+            <h2>Statistiques Détaillées</h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h4>Machines Totales</h4>
+                    <div class="stat-value" id="totalMachines">0</div>
+                </div>
+                <div class="stat-card">
+                    <h4>Investissement Total</h4>
+                    <div class="stat-value" id="totalInvestment">0 FCFA</div>
+                </div>
+                <div class="stat-card">
+                    <h4>Gains Quotidiens</h4>
+                    <div class="stat-value" id="dailyEarnings">0 FCFA</div>
+                </div>
+                <div class="stat-card">
+                    <h4>Gains Totaux</h4>
+                    <div class="stat-value" id="totalEarnings">0 FCFA</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/auth.js"></script>
+    <script src="js/machines.js"></script>
+    <script src="js/user-dashboard.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const userDashboard = new UserDashboard();
+            
+            // Charger les machines
+            const machinesList = document.getElementById('machinesList');
+            const emptyMachines = document.getElementById('emptyMachines');
+            
+            const machinesHTML = userDashboard.loadUserMachines();
+            machinesList.innerHTML = machinesHTML;
+            
+            // Afficher/masquer l'état vide
+            const user = JSON.parse(localStorage.getItem('current_user'));
+            if (user && user.machines.length === 0) {
+                machinesList.style.display = 'none';
+                emptyMachines.style.display = 'block';
+            } else {
+                machinesList.style.display = 'block';
+                emptyMachines.style.display = 'none';
+            }
+            
+            // Gérer la machine bonus
+            const bonusSection = document.getElementById('bonusMachineSection');
+            if (user && user.hasBonusMachine && !user.bonusMachineActivated) {
+                bonusSection.style.display = 'block';
+            }
+            
+            // Mettre à jour les statistiques
+            updateMachinesStats();
+        });
+        
+        function updateMachinesStats() {
+            const user = JSON.parse(localStorage.getItem('current_user'));
+            if (!user) return;
+            
+            const machineSystem = new MachineSystem();
+            const dailyEarnings = machineSystem.getDailyEarnings();
+            const activeMachines = machineSystem.getActiveMachinesCount();
+            
+            const totalInvestment = user.machines.reduce((sum, machine) => sum + machine.price, 0);
+            const totalEarnings = user.totalEarnings || 0;
+            
+            document.getElementById('availableEarnings').textContent = dailyEarnings.toLocaleString() + ' FCFA';
+            document.getElementById('totalActiveMachines').textContent = activeMachines;
+            document.getElementById('totalMachines').textContent = user.machines.length;
+            document.getElementById('totalInvestment').textContent = totalInvestment.toLocaleString() + ' FCFA';
+            document.getElementById('dailyEarnings').textContent = dailyEarnings.toLocaleString() + ' FCFA';
+            document.getElementById('totalEarnings').textContent = totalEarnings.toLocaleString() + ' FCFA';
+        }
+    </script>
+</body>
+</html>
