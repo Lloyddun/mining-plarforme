@@ -38,12 +38,12 @@ class MainSystem {
     // Gérer la connexion utilisateur
     handleLogin(e) {
         e.preventDefault();
-        
+
         const email = document.getElementById('email').value;
         const password = document.getElementById('password').value;
 
         const result = authSystem.login(email, password);
-        
+
         if (result.success) {
             window.location.href = 'dashboard.html';
         } else {
@@ -54,13 +54,13 @@ class MainSystem {
     // Gérer l'inscription utilisateur
     handleRegister(e) {
         e.preventDefault();
-        
+
         const name = document.getElementById('name').value;
         const email = document.getElementById('email').value;
         const password = document.getElementById('password').value;
 
         const result = authSystem.register(name, email, password);
-        
+
         if (result.success) {
             // Traiter le parrainage si présent
             const urlParams = new URLSearchParams(window.location.search);
@@ -72,7 +72,7 @@ class MainSystem {
             // Connecter automatiquement l'utilisateur
             authSystem.currentUser = result.user;
             localStorage.setItem('current_user', JSON.stringify(result.user));
-            
+
             this.showMessage('Compte créé avec succès! Redirection...', 'success');
             setTimeout(() => {
                 window.location.href = 'dashboard.html';
@@ -85,7 +85,7 @@ class MainSystem {
     // Gérer la connexion admin
     handleAdminLogin(e) {
         e.preventDefault();
-        
+
         const email = document.getElementById('email').value;
         const password = document.getElementById('password').value;
 
@@ -102,13 +102,13 @@ class MainSystem {
         if (window.location.pathname.includes('register.html')) {
             const urlParams = new URLSearchParams(window.location.search);
             const referralCode = urlParams.get('ref');
-            
+
             if (referralCode) {
                 const referralInfo = document.getElementById('referralInfo');
                 if (referralInfo) {
                     referralInfo.innerHTML = `
                         <div class="alert alert-info">
-                            🎁 Vous vous inscrivez avec un lien de parrainage ! 
+                            🎁 Vous vous inscrivez avec un lien de parrainage !
                             Vous recevrez une machine bonus de 50 FCFA/jour pendant 3 jours.
                         </div>
                     `;
@@ -130,7 +130,7 @@ class MainSystem {
                 activationDate: null,
                 expirationDate: null
             };
-            
+
             // Mettre à jour les données
             const users = JSON.parse(localStorage.getItem('mining_users')) || [];
             const userIndex = users.findIndex(u => u.id === this.currentUser.id);
@@ -160,12 +160,12 @@ class MainSystem {
         const messageDiv = document.createElement('div');
         messageDiv.className = `alert alert-${type}`;
         messageDiv.textContent = message;
-        
+
         // Ajouter au début du conteneur
         const container = document.querySelector('.container');
         if (container) {
             container.insertBefore(messageDiv, container.firstChild);
-            
+
             // Supprimer après 5 secondes
             setTimeout(() => {
                 if (messageDiv.parentNode) {
@@ -195,7 +195,7 @@ class MainSystem {
     // Vérifier si un utilisateur peut relancer
     canUserRelance() {
         if (!this.currentUser) return false;
-        
+
         const today = new Date().toDateString();
         return this.currentUser.lastRelance !== today;
     }
@@ -203,12 +203,12 @@ class MainSystem {
     // Obtenir le temps jusqu'à la prochaine relance
     getTimeUntilNextRelance() {
         if (!this.currentUser || !this.currentUser.lastRelance) return null;
-        
+
         const lastRelance = new Date(this.currentUser.lastRelance);
         const nextRelance = new Date(lastRelance);
         nextRelance.setDate(nextRelance.getDate() + 1);
         nextRelance.setHours(0, 0, 0, 0);
-        
+
         return nextRelance;
     }
 
@@ -217,10 +217,10 @@ class MainSystem {
         const start = new Date(startDate).getTime();
         const end = new Date(endDate).getTime();
         const now = new Date().getTime();
-        
+
         const total = end - start;
         const current = now - start;
-        
+
         return Math.min(100, Math.max(0, (current / total) * 100));
     }
 }
@@ -255,9 +255,9 @@ document.addEventListener('DOMContentLoaded', function() {
     window.mainSystem = new MainSystem();
 
     // Afficher les messages d'information importants
-    if (window.location.pathname.includes('dashboard.html') || 
+    if (window.location.pathname.includes('dashboard.html') ||
         window.location.pathname.includes('mes-machines.html')) {
-        
+
         const user = JSON.parse(localStorage.getItem('current_user'));
         if (user && mainSystem.canUserRelance()) {
             mainSystem.showMessage('🔄 N\'oubliez pas de relancer vos machines aujourd\'hui pour recevoir vos gains!', 'warning');
@@ -293,47 +293,4 @@ window.PaymentSystem = PaymentSystem;
 window.ReferralSystem = ReferralSystem;
 window.UserDashboard = UserDashboard;
 window.AdminPanel = AdminPanel;
-window.MainSystem = MainSystem;// Configuration étendue
-const CONFIG = {
-    MACHINES: [
-        { id: 'starter_mini', name: 'Starter Mini', price: 10500, dailyGain: 500, hashrate: '20 TH/s' },
-        { id: 'basic_miner', name: 'Basic Miner', price: 25000, dailyGain: 1200, hashrate: '50 TH/s' },
-        { id: 'silver_miner', name: 'Silver Miner', price: 50000, dailyGain: 2500, hashrate: '100 TH/s' },
-        { id: 'gold_miner', name: 'Gold Miner', price: 100000, dailyGain: 5500, hashrate: '200 TH/s' },
-        { id: 'platinum_miner', name: 'Platinum Miner', price: 200000, dailyGain: 11000, hashrate: '400 TH/s' },
-        { id: 'diamond_miner', name: 'Diamond Miner', price: 400000, dailyGain: 23000, hashrate: '800 TH/s' },
-        { id: 'elite_miner', name: 'Elite Miner', price: 800000, dailyGain: 48000, hashrate: '1600 TH/s' },
-        { id: 'royal_miner', name: 'Royal Miner', price: 1500000, dailyGain: 90000, hashrate: '3200 TH/s' }
-    ],
-    
-    OPERATEURS: {
-        'orange': 'Orange Money',
-        'mtn': 'MTN Mobile Money', 
-        'moov': 'Moov Money',
-        'airtel': 'Airtel Money',
-        'wave': 'Wave'
-    },
-    
-    PAYS: {
-        'ci': 'Côte d\'Ivoire',
-        'sn': 'Sénégal',
-        'cm': 'Cameroun',
-        'ml': 'Mali',
-        'bj': 'Bénin',
-        'ga': 'Gabon',
-        'cg': 'Congo'
-    },
-    
-    ADMIN_CREDENTIALS: {
-        email: 'mining123@gmail.com',
-        password: '9876543210'
-    },
-    
-    WITHDRAWAL_SETTINGS: {
-        min: 3500,
-        max: 1000000,
-        fee: 0.12,
-        hours: { start: 20, end: 23 },
-        days: [1, 2, 3, 4, 5, 6]
-    }
-};
+window.MainSystem = MainSystem;
